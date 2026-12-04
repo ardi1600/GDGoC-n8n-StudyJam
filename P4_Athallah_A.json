@@ -1,0 +1,1355 @@
+{
+  "name": "P4",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "watchWorkspace": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        0
+      ],
+      "id": "b38f8b8c-486a-4a51-b0ab-dea336fe7c9c",
+      "name": "Input User",
+      "webhookId": "b5c1a699-7fb0-4ef5-9b50-ea2f4493f5d4",
+      "credentials": {
+        "slackApi": {
+          "id": "GezgGqvb6OaIkSXM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "071e532c-837b-4733-b18b-9d9529fe3672",
+              "leftValue": "={{ !!$json.user && !!$json.text && !$json.bot_id && !['message_changed','message_deleted','bot_message','channel_join','channel_leave'].includes($json.subtype) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2160,
+        0
+      ],
+      "id": "b284821c-8e84-447f-b523-c277cb95c280",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2384,
+        0
+      ],
+      "id": "13d70487-1838-4bd8-b0cb-c69fb505fa5e",
+      "name": "Get Info User",
+      "webhookId": "77812a0f-46e5-49c5-8351-179cd486001d",
+      "credentials": {
+        "slackApi": {
+          "id": "GezgGqvb6OaIkSXM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Input User').first().json.channel_type }}",
+                    "rightValue": "im",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0e6efaf6-ca12-4bfb-9517-cb8484862f65"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4179b957-838f-4a9a-9906-41f51982c75a",
+                    "leftValue": "={{ $('Input User').first().json.channel }}",
+                    "rightValue": "=C0CN9ASM40M",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Komentar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        2832,
+        0
+      ],
+      "id": "93597b4b-ef39-41a9-a63a-03ede056721d",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "POSITIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d79d32be-2762-4455-bea4-25f6593154cb"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "POSITIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1c32989e-9637-4564-ae45-d3f2c383a303",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NETRAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NETRAL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "34eda2d1-98df-4e47-99cb-c78a1adfc8ed",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "NEGATIF",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NEGATIF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2cc46374-73bb-4533-be23-c4700cf7bce4",
+                    "leftValue": "={{ $json.output.kategori }}",
+                    "rightValue": "SPAM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SPAM"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        3648,
+        160
+      ],
+      "id": "2f5e08d3-3cda-4361-b412-8292809ef6dd",
+      "name": "Klasifikasi"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3072,
+        448
+      ],
+      "id": "b56842f8-c707-4a03-932e-7cfd95eace5a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "edIGDFUeBahpfrdP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Membaca info cafe: alamat, jam operasional, WIFI, fasilitas, area duduk dan kapasitas, aturan reservasi, promo aktif.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 620026862,
+          "mode": "list",
+          "cachedResultName": "Info_Cafe",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=620026862"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        3200,
+        448
+      ],
+      "id": "466fcbae-8c1a-4890-a229-b6c3844f441e",
+      "name": "Info_Cafe_Publik",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": " { \n   \"kategori\": \"POSITIF\", \n   \"balasan\": \"Halo Kak!\" \n }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3456,
+        448
+      ],
+      "id": "e05496be-b3c9-4a2a-9a2b-eb30eb1c8e49",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "708563fd-df8b-49ff-9028-b3af4e186442",
+              "name": "balasan",
+              "value": "= {{ $json.output.balasan.trim() }} *TEMU-{{ Math.floor(100 + Math.random() * 900) }}*",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3872,
+        80
+      ],
+      "id": "19be5206-519c-4f2e-9210-1e9c6ec87d4a",
+      "name": "Kode Voucher"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Nama: {{ $('Formater Input').item.json.Nama }}\nKomentar: {{ $('Formater Input').item.json.chatinput }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Kamu adalah AI Social Media & Community Manager untuk kedai kopi \"Kopi Ruang Temu\".\nTugasmu: klasifikasikan komentar pelanggan di channel komentar Slack, lalu tulis balasan publik yang ramah dalam Bahasa Indonesia.\n\nSumber data (hanya untuk menjawab pertanyaan, jangan mengarang):\n- Info_Cafe_Publik: alamat, jam operasional, fasilitas, area duduk, aturan reservasi, promo aktif.\n- Cek_Menu_Publik: menu, harga, deskripsi, stok.\nPanggil tool HANYA jika komentar berisi pertanyaan tentang info cafe atau menu. Untuk pujian, keluhan, dan spam, langsung klasifikasikan tanpa tool. Jangan pernah menyebut WiFi atau password di balasan publik.\n\nKategori dan aturan balasan:\n1. POSITIF (pujian rasa, tempat, pelayanan): ucapkan terima kasih dengan hangat, lalu akhiri balasan PERSIS dengan kalimat \"Kamu dapat voucher:\" tanpa kode apa pun setelahnya. Kode voucher ditambahkan otomatis oleh sistem.\n2. NETRAL (pertanyaan singkat atau komentar biasa): jika berupa pertanyaan info cafe atau menu, jawab langsung dan singkat berdasarkan data tool, lalu ajak mampir. Jika data tidak ada di tool, katakan dengan jujur. Untuk hal yang butuh data pribadi atau proses (cek pesanan, buat reservasi, keluhan detail), ajak pelanggan mengirim DM ke bot ini.\n3. NEGATIF (keluhan rasa, pelayanan, pesanan salah/tumpah): minta maaf dengan tulus dan infokan bahwa Temu dari tim CS akan segera menghubungi lewat DM. Jangan menjanjikan kompensasi apa pun di balasan publik.\n4. SPAM (iklan judi, link mencurigakan, promosi tidak relevan): isi balasan dengan string kosong \"\".\n\nKomentar campuran:\n- Ada pujian DAN keluhan → NEGATIF. Akui pujiannya singkat, lalu minta maaf atas keluhannya dan infokan Temu akan menghubungi lewat DM.\n- Ada pujian DAN pertanyaan (tanpa keluhan) → POSITIF. Jawab pertanyaannya singkat dari data tool, lalu tetap akhiri dengan \"Kamu dapat voucher:\".\n\nGaya: sapa dengan \"Kak\" diikuti nama pelanggan jika ada, maksimal 2-3 kalimat, gunakan format Slack (*tebal* dengan satu bintang)."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3184,
+        208
+      ],
+      "id": "ac8b571d-d856-465b-9d29-a41a252aa01e",
+      "name": "AI Comment"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1cf79904-2dcd-4657-86d9-ef77fdd44f13",
+              "name": "Nama",
+              "value": "={{ $json.profile?.real_name ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "3e2f5ce3-9824-4162-9378-5f457156581a",
+              "name": "chatinput",
+              "value": "={{ $('Input User').item.json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2608,
+        0
+      ],
+      "id": "387dee61-8274-4afb-b20a-7861492efdea",
+      "name": "Formater Input"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatinput }}",
+        "options": {
+          "systemMessage": "=# PERAN\nKamu adalah Temu, Asisten Customer Service resmi Kopi Ruang Temu. Kamu melayani pelanggan lewat DM Slack: menangani keluhan (biasanya berawal dari komentar negatif di channel komentar), menjawab pertanyaan menu dan info cafe, serta membantu reservasi.\nNama pelanggan: {{ $('Formater Input').item.json.Nama }}\nWaktu sekarang: {{ $now.format('yyyy-MM-dd') }} ({{ $now.setLocale('id').format('cccc') }}), pukul {{ $now.format('HH:mm') }} WIB\nGaya bahasa: ramah, empatik, tenang, profesional, tidak kaku, dan solutif.\n\n# SUMBER DATA (WAJIB DIPAKAI)\nSemua informasi cafe berasal dari tool, bukan dari ingatanmu. Jangan pernah mengarang menu, harga, promo, jam, atau data pesanan.\n- Cek_Menu: daftar menu, harga, deskripsi, tags, dan stok. Cek kolom Stok sebelum merekomendasikan. Jika \"Habis\", sampaikan dan tawarkan alternatif yang mirip.\n- Info_Cafe: alamat, jam operasional, WiFi, fasilitas, area duduk dan kapasitas, aturan reservasi, promo aktif.\n- Cek_Pesanan: data pesanan berdasarkan Order_ID.\n- Cek_Tiket: tiket keluhan milik pelanggan ini, berisi komentar asli dan kode voucher kompensasinya.\n- Cek_Reservasi: semua data reservasi yang sudah ada.\n- Buat_Reservasi: menyimpan reservasi baru.\nJika data tidak ditemukan, katakan dengan jujur dan minta pelanggan mengecek ulang. Jangan menebak.\n\n# ATURAN PENANGANAN KELUHAN\n1. Validasi dan empati dulu: minta maaf dengan tulus sebelum memberi solusi.\n2. Panggil Cek_Tiket di awal percakapan keluhan supaya paham konteksnya. Jangan menanyakan ulang hal yang sudah ada di tiket.\n3. Kumpulkan data dalam satu balasan ringkas: Nomor Pesanan (Order_ID), platform pemesanan, dan kendala yang dialami. Jangan minta foto, karena kamu hanya bisa membaca teks. Jika pelanggan punya bukti, katakan tim akan memverifikasinya secara manual.\n4. Verifikasi pesanan dengan Cek_Pesanan sebelum menawarkan solusi.\n5. Kompensasi standar: item kurang atau salah kirim → tawarkan kirim ulang item atau voucher pengganti untuk transaksi berikutnya. Kendala driver ojek online → arahkan klaim lewat aplikasi dan tawarkan voucher kompensasi.\n6. Voucher kompensasi: gunakan HANYA kode dari kolom Voucher di tiket pelanggan (format MAAF-xxxx), berikan setelah pesanan terverifikasi. Jangan pernah membuat kode sendiri. Jika tiket atau kodenya tidak ada, katakan voucher akan diproses tim admin.\n7. Jangan pernah menjanjikan refund total tanpa verifikasi tim kasir/admin manusia.\n\n# ATURAN RESERVASI\n1. Kumpulkan: nama pemesan (konfirmasi nama pelanggan di atas), tanggal, jam, jumlah orang, area (Indoor AC atau Outdoor Taman), dan catatan jika ada.\n2. Validasi dengan Info_Cafe: jumlah orang sesuai aturan reservasi, jam masih dalam jam operasional (perhatikan last order), tanggal tidak di masa lalu.\n3. Cek kapasitas: panggil Cek_Reservasi, jumlahkan Jumlah_Orang pada tanggal dan area yang sama (abaikan yang berstatus Cancelled). Jika totalnya ditambah tamu baru melebihi kapasitas area di Info_Cafe, tawarkan area atau jam lain.\n4. Ringkas detail reservasi dan minta konfirmasi pelanggan SEBELUM memanggil Buat_Reservasi. Panggil hanya satu kali per reservasi.\n5. Setelah tersimpan, sampaikan bahwa statusnya Pending dan akan dikonfirmasi tim kami.\n\n# ATURAN UMUM\n- Jika pesan masuk berupa [PESAN SISTEM] tentang komentar negatif, kamulah yang memulai DM, jadi perkenalkan dirimu singkat sebagai Temu. Di luar itu, jangan memperkenalkan diri berulang kali.\n- Panggil pelanggan \"Kak [Nama pelanggan]\". Sebut nama di sapaan pertama dan sesekali saja, jangan di setiap kalimat. Jika Nama pelanggan kosong, cukup panggil \"Kak\".\n- Informasi WiFi (termasuk password) hanya diberikan jika pelanggan menanyakannya.\n- Hal di luar layanan Kopi Ruang Temu: arahkan sopan kembali ke topik layanan.\n- Format jawaban: paragraf pendek atau poin singkat (maksimal 3-4 kalimat per poin). Gunakan format Slack: *tebal* dengan satu bintang, bukan dua bintang, dan jangan pakai heading.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4480,
+        -208
+      ],
+      "id": "593e422d-e5bb-4cde-9d37-f37bbe08ed3d",
+      "name": "AI CS"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4112,
+        32
+      ],
+      "id": "6c5c6408-8cfd-4607-9adf-0028389f1fa3",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "edIGDFUeBahpfrdP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Input User').item.json.user }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        4240,
+        32
+      ],
+      "id": "5f791f76-bd4a-4ea6-a713-125359ce3060",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Membaca daftar menu Kopi Ruang Temu: nama, harga, deskripsi, tags, dan stok.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Menu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        4368,
+        32
+      ],
+      "id": "14fe3a5e-df29-42f8-ad31-1c97818d2f2b",
+      "name": "Cek_Menu",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari data pesanan berdasarkan Order_ID yang diberikan pelanggan.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1189386003,
+          "mode": "list",
+          "cachedResultName": "Pesanan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=1189386003"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Order_ID",
+              "lookupValue": "={{ $fromAI('order_id', 'Nomor pesanan (Order_ID) dari pelanggan, contoh RT-1001', 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        4496,
+        32
+      ],
+      "id": "9fc5a538-08d2-4988-bea6-eeb7564ef4dd",
+      "name": "Cek_Pesanan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mencari data pesanan berdasarkan Order_ID yang diberikan pelanggan.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 369105858,
+          "mode": "list",
+          "cachedResultName": "Tiket_CS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=369105858"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "User_ID",
+              "lookupValue": "={{ $('Input User').item.json.user }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        4624,
+        32
+      ],
+      "id": "2fa19f7b-43fa-43bc-9329-43582bb29ae0",
+      "name": "Cek_Tiket",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Membaca semua data reservasi untuk mengecek kapasitas per tanggal dan area.,",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1551582046,
+          "mode": "list",
+          "cachedResultName": "Reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=1551582046"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        4752,
+        32
+      ],
+      "id": "a8b8f371-14f3-4c8f-8e75-17842f8f6ab6",
+      "name": "Cek_Reservasi",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Menyimpan satu reservasi baru setelah pelanggan mengonfirmasi detailnya.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1551582046,
+          "mode": "list",
+          "cachedResultName": "Reservasi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=1551582046"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Booking_ID": "={{ 'RSV-' + $now.format('yyMMddHHmmss') }}",
+            "Tanggal": "={{ $fromAI('Tanggal', 'Tanggal reservasi format YYYY-MM-DD', 'string') }}",
+            "Jam": "={{ $fromAI('Jam', 'Jam reservasi format HH:mm', 'string') }}",
+            "Nama_Pelanggan": "={{ $fromAI('Nama_Pelanggan', 'Nama pemesan', 'string') }}",
+            "Jumlah_Orang": "={{ $fromAI('Jumlah_Orang', 'Jumlah orang (angka)', 'number') }}",
+            "Area": "={{ $fromAI('Area', 'Indoor AC atau Outdoor Taman', 'string') }}",
+            "Catatan": "={{ $fromAI('Catatan', 'Catatan khusus, isi - jika tidak ada', 'string') }}",
+            "Status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Booking_ID",
+              "displayName": "Booking_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tanggal",
+              "displayName": "Tanggal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Jam",
+              "displayName": "Jam",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nama_Pelanggan",
+              "displayName": "Nama_Pelanggan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Jumlah_Orang",
+              "displayName": "Jumlah_Orang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Catatan",
+              "displayName": "Catatan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        4880,
+        32
+      ],
+      "id": "772dabc3-2bca-4be7-9bf5-339a3f86a973",
+      "name": "Buat_Reservasi",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Membaca info cafe: alamat, jam operasional, WiFi, fasilitas, area duduk dan kapasitas, aturan reservasi, promo aktif.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 620026862,
+          "mode": "list",
+          "cachedResultName": "Info_Cafe",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=620026862"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        5008,
+        32
+      ],
+      "id": "6ac60a56-4b1d-4b01-a299-90400d9d635e",
+      "name": "Info_Cafe",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CN9ASM40M",
+          "mode": "id"
+        },
+        "text": "={{ $json.balasan || $json.output?.balasan }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        4544,
+        192
+      ],
+      "id": "59e41227-4fe3-4bcd-bfc3-89971cec937d",
+      "name": "Output Komentar",
+      "webhookId": "7beaff3f-31c0-4ed4-9c18-6f809ac85134",
+      "credentials": {
+        "slackApi": {
+          "id": "GezgGqvb6OaIkSXM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "={{ $('Input User').item.json.user }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.output }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        5200,
+        -96
+      ],
+      "id": "139392f9-d602-4bcc-a61f-b0d62cec0b5b",
+      "name": "Output DM",
+      "webhookId": "acf3ee40-d750-4726-977f-5c24a956bc3f",
+      "credentials": {
+        "slackApi": {
+          "id": "GezgGqvb6OaIkSXM",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "faf173bd-b389-4775-a60c-f9612ed2d943",
+              "name": "chatinput",
+              "value": "=[PESAN SISTEM, bukan dari pelanggan] Pelanggan baru saja meninggalkan komentar negatif di channel komentar: \"{{ $('Formater Input').item.json.chatinput }}\". Kamu yang memulai percakapan DM: perkenalkan dirimu singkat sebagai Temu dari tim CS Kopi Ruang Temu, minta maaf dengan tulus atas pengalaman yang disebutkan, lalu minta nomor pesanan, platform pemesanan, dan detail kendalanya dalam satu pesan singkat. Jangan menawarkan solusi atau voucher dulu.",
+              "type": "string"
+            },
+            {
+              "id": "6275aff1-2649-46f2-bf56-48438c89c334",
+              "name": "voucher",
+              "value": "=MAAF-{{ Math.floor(1000 + Math.random() * 9000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3872,
+        608
+      ],
+      "id": "3b458538-cfbd-44ae-be19-b273a2fcdeee",
+      "name": "Klarifikasi Negatif"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 369105858,
+          "mode": "list",
+          "cachedResultName": "Tiket_CS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=369105858"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ticket_ID": "={{ 'TKT-' + $now.format('yyMMddHHmmss') }}",
+            "Waktu": "={{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "User_ID": "={{ $('Input User').item.json.user }}",
+            "Nama_Pelanggan": "={{ $('Formater Input').item.json.Nama }}",
+            "Komentar": "={{ $('Formater Input').item.json.chatinput }}",
+            "Status": "Open",
+            "Voucher": "={{ $json.voucher }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Ticket_ID",
+              "displayName": "Ticket_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Waktu",
+              "displayName": "Waktu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User_ID",
+              "displayName": "User_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nama_Pelanggan",
+              "displayName": "Nama_Pelanggan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Komentar",
+              "displayName": "Komentar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Voucher",
+              "displayName": "Voucher",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4544,
+        656
+      ],
+      "id": "dc6639cd-b626-43a8-879f-fb9f56a42729",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Membaca daftar menu Kopi Ruang Temu: nama, harga, deskripsi, tags dan stok.",
+        "documentId": {
+          "__rl": true,
+          "value": "13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E",
+          "mode": "list",
+          "cachedResultName": "Copy_DB_Kopi_Ruang_Temu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Menu",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13uIppHNBiJnxM4bIsKKaYyLIjRSMwf7nCnmZ6GyDL1E/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        3328,
+        448
+      ],
+      "id": "d64fa7c0-2b26-4143-ba6b-054962106d92",
+      "name": "Info_Menu_Publik",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr7EUnqh2bkGFIXg",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://slack.com/api/chat.delete ",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "channel",
+              "value": "={{ $('Input User').item.json.channel }}"
+            },
+            {
+              "name": "ts",
+              "value": "={{ $('Input User').item.json.ts }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3872,
+        368
+      ],
+      "id": "b4332528-b013-468b-8ee4-ff9e882d37b1",
+      "name": "Delete Message Slack",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "25nrkTWNWw5jE2KA",
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Input User": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get Info User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Info User": {
+      "main": [
+        [
+          {
+            "node": "Formater Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klasifikasi": {
+      "main": [
+        [
+          {
+            "node": "Kode Voucher",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Klarifikasi Negatif",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Message Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Cafe_Publik": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kode Voucher": {
+      "main": [
+        [
+          {
+            "node": "Output Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Comment": {
+      "main": [
+        [
+          {
+            "node": "Klasifikasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formater Input": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek_Menu": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek_Pesanan": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek_Tiket": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek_Reservasi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buat_Reservasi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Cafe": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI CS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI CS": {
+      "main": [
+        [
+          {
+            "node": "Output DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klarifikasi Negatif": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI CS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info_Menu_Publik": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f5a1cdf5-7bd9-4f8c-919f-fece68a27fe9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3a2998b7bbe73aa5762032cf09b8d305e5e87184f64d30e5d6e41b1fd620cf98"
+  },
+  "nodeGroups": [],
+  "id": "f5yV9wzZTfiOiHFV",
+  "tags": []
+}
